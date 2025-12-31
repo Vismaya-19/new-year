@@ -1,0 +1,597 @@
+
+    <!-- <div class="hero">
+        <div class="year-display">
+            <h1 class="year-2026">2026</h1>
+            <div class="year-subtitle">WELCOME TO THE FUTURE</div> -->
+        <!-- </div> -->
+
+      
+
+
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎆 Happy New Year 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #FFD700;
+            --navy: #0A2647;
+            --blue: #144272;
+            --light: #F0F5FF;
+            --accent: #2C74B3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0A2647 0%, #144272 50%, #2C74B3 100%);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: all 1s ease;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px 40px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--accent));
+        }
+
+        /* Celebration Banner */
+        .celebration-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--gold), #FF8C00);
+            color: var(--navy);
+            padding: 25px;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            transform: translateY(-100%);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.4);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .celebration-banner.show {
+            transform: translateY(0);
+        }
+
+        .celebration-banner span {
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Year Display */
+        .year-display {
+            margin-bottom: 50px;
+        }
+
+        .year-2026 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Countdown */
+        .countdown-section {
+            margin: 40px 0;
+        }
+
+        .countdown-title {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .countdown-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .countdown-unit {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-unit.zero {
+            background: rgba(255, 215, 0, 0.15);
+            border-color: var(--gold);
+            animation: glow 1s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+            to { box-shadow: 0 0 20px rgba(255, 215, 0, 0.6); }
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            font-family: 'Inter', monospace;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--light);
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .live-timer {
+            font-family: 'Inter', monospace;
+            font-size: 1.8rem;
+            color: var(--gold);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px 30px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* Wish Message */
+        .wish-section {
+            margin: 50px 0;
+        }
+
+        .wish-message {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .wish-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--light);
+            margin-bottom: 20px;
+        }
+
+        /* Share Section */
+        .share-section {
+            margin: 50px 0;
+        }
+
+        .share-options {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088CC, #1DA1F2);
+            color: white;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--accent), #2E8B57);
+            color: white;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Status Message */
+        .status-message {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: fireworkExplode 1.5s ease-out forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .year-2026 {
+                font-size: 3.5rem;
+            }
+            
+            .countdown-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .wish-message {
+                padding: 25px;
+            }
+            
+            .share-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .celebration-banner {
+                font-size: 2.2rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .year-2026 {
+                font-size: 2.8rem;
+            }
+            
+            .countdown-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .wish-text {
+                font-size: 1.1rem;
+            }
+            
+            .celebration-banner {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Celebration Banner -->
+    <div class="celebration-banner" id="celebrationBanner">
+        🎉 HAPPY NEW YEAR 2026! 🎉
+        <span>The Future is Here!</span>
+    </div>
+
+    <div class="container">
+        <!-- Year Display -->
+        <div class="year-display">
+            <h1 class="year-2026" id="yearText">2026</h1>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-section">
+            <h2 class="countdown-title">
+                <i class="fas fa-clock"></i>
+                Countdown to New Year
+            </h2>
+            
+            <div class="countdown-grid">
+                <div class="countdown-unit" id="daysUnit">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-unit" id="hoursUnit">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-unit" id="minutesUnit">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-unit" id="secondsUnit">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <div class="live-timer" id="live-timer">
+                00:00:00:00
+            </div>
+        </div>
+
+        <!-- Wish Message -->
+        <div class="wish-section">
+            <div class="wish-message">
+                <p class="wish-text" id="wishText">
+                    As we welcome 2026, I wish you a year filled with incredible opportunities, 
+                    meaningful achievements, and beautiful moments. May this new chapter bring 
+                    you closer to your dreams and fill your life with joy and prosperity.
+                </p>
+            </div>
+        </div>
+
+        <!-- Share Options -->
+        <div class="share-section">
+            <div class="share-options">
+                <button class="share-btn whatsapp-btn" onclick="shareOnWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+                <button class="share-btn telegram-btn" onclick="shareOnTelegram()">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+                <button class="share-btn copy-btn" onclick="copyWish()">
+                    <i class="fas fa-copy"></i> Copy Wish
+                </button>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        let newYearReached = false;
+        
+        function updateCountdown() {
+            const now = new Date();
+            const newYear = new Date('January 1, 2026 00:00:00');
+            const diff = newYear - now;
+            
+            // Check if we've reached New Year
+            if (diff <= 0 && !newYearReached) {
+                celebrateNewYear();
+                newYearReached = true;
+                return;
+            }
+            
+            // Calculate time
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            // Update display
+            updateUnit('days', days);
+            updateUnit('hours', hours);
+            updateUnit('minutes', minutes);
+            updateUnit('seconds', seconds);
+            
+            // Update live timer
+            document.getElementById('live-timer').textContent = 
+                `${String(days).padStart(2, '0')}:${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+        
+        function updateUnit(unit, value) {
+            const element = document.getElementById(unit);
+            const unitElement = document.getElementById(unit + 'Unit');
+            
+            element.textContent = String(value).padStart(2, '0');
+            
+            // Add glow effect when value is 0
+            if (value === 0) {
+                unitElement.classList.add('zero');
+            } else {
+                unitElement.classList.remove('zero');
+            }
+        }
+        
+        function celebrateNewYear() {
+            // Show celebration banner
+            const banner = document.getElementById('celebrationBanner');
+            banner.classList.add('show');
+            
+            // Update year text
+            document.getElementById('yearText').textContent = "🎉 2026 🎉";
+            
+            // Update timer
+            document.getElementById('live-timer').textContent = "00:00:00:00";
+            
+            // Update wish message
+            document.getElementById('wishText').textContent = 
+                "Happy New Year 2026! 🎆 The future is here! May this year bring you endless joy, success, " +
+                "and unforgettable moments. Let's make 2026 the most amazing year yet!";
+            
+            // Create fireworks
+            createFireworks();
+            
+            // Change background
+            document.body.style.background = 'linear-gradient(135deg, #FFD700 0%, #FF8C00 50%, #FF4500 100%)';
+            
+            // Create confetti effect
+            setInterval(createFirework, 100);
+        }
+        
+        function createFireworks() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => createFirework(), i * 100);
+            }
+        }
+        
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            
+            // Random position
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Random color
+            const colors = ['#FFD700', '#FF6B6B', '#4ECDC4', '#7C3AED', '#EC4899'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Random explosion direction
+            const tx = (Math.random() - 0.5) * 200;
+            const ty = (Math.random() - 0.5) * 200;
+            
+            // Apply styles
+            firework.style.left = `${x}%`;
+            firework.style.top = `${y}%`;
+            firework.style.background = color;
+            firework.style.boxShadow = `0 0 20px ${color}`;
+            firework.style.setProperty('--tx', `${tx}px`);
+            firework.style.setProperty('--ty', `${ty}px`);
+            
+            document.body.appendChild(firework);
+            
+            // Remove after animation
+            setTimeout(() => firework.remove(), 1500);
+        }
+        
+        // Share Functions
+        function shareOnWhatsApp() {
+            const wish = document.getElementById('wishText').textContent;
+            const text = newYearReached 
+                ? `🎉 HAPPY NEW YEAR 2026! 🎉\n\n${wish}\n\nShare the celebration!`
+                : `🎆 New Year 2026 Countdown 🎆\n\n${wish}\n\nCountdown: ${document.getElementById('live-timer').textContent}`;
+            
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            showStatus('Opening WhatsApp...');
+        }
+        
+        function shareOnTelegram() {
+            const wish = document.getElementById('wishText').textContent;
+            const text = newYearReached
+                ? `🎉 HAPPY NEW YEAR 2026! 🎉\n\n${wish}`
+                : `🎆 New Year 2026 Countdown 🎆\n\n${wish}`;
+            
+            const url = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+            showStatus('Opening Telegram...');
+        }
+        
+        function copyWish() {
+            const wish = document.getElementById('wishText').textContent;
+            const text = newYearReached
+                ? `🎉 HAPPY NEW YEAR 2026! 🎉\n\n${wish}\n\nLet's celebrate together! 🎊`
+                : `✨ New Year 2026 Wishes ✨\n\n${wish}\n\nCountdown: ${document.getElementById('live-timer').textContent}\n\nWishing you an amazing year ahead! 🎉`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showStatus('Wish copied to clipboard! 📋');
+            }).catch(err => {
+                showStatus('Failed to copy. Please try again.');
+            });
+        }
+        
+        function showStatus(message) {
+            const status = document.getElementById('statusMessage');
+            status.textContent = message;
+            status.style.display = 'block';
+            status.style.background = 'rgba(46, 139, 87, 0.2)';
+            status.style.border = '1px solid rgba(46, 139, 87, 0.3)';
+            
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Initialize
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Add click animation to buttons
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
